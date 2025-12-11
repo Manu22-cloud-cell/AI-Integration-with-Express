@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Gemini chat</title>
+</head>
+<body>
+    <h1>Ask Gemini</h1>
+    <div>  
+    <form id="gemini-form">
+        <input type="text" id="prompt" placeholder="Ask something..." required/>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="response"></p>
+    </div>
+<script>
+    document.getElementById("gemini-form").addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const prompt=document.getElementById("prompt").value;
+        const res= await fetch('http://localhost:3000/ask',{
+            method:'POST',
+            headers:{'Content-type':'application/json'},
+            body:JSON.stringify({prompt})
+        });
+        const data = await res.json();
+        document.getElementById("response").innerText=data.response;
+    });
+</script>
+</body>
+</html>
